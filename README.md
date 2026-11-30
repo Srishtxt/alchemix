@@ -21,7 +21,7 @@ Traditional herbal producers face challenges with inconsistent preparation metho
 
 Technology Stack
 
-Current frontend: HTML, CSS and JavaScript
+Current frontend: HTML, CSS and JavaScript  
 Planned backend: Python (FastAPI), SQLite, Pandas and a QR-code library
 Assessment approach: Rule-based comparisons using verified references
 

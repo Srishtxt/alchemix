@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#304737">
+  <title>HerboStandard AI — Herbal quality & traceability</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="HerboStandard AI home" data-view="dashboard">
+        <span class="brand-mark" aria-hidden="true">❧</span>
+        <span><strong>HerboStandard AI</strong><small>HERBAL QUALITY &amp; TRACEABILITY</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Primary navigation">
+        <a href="#dashboard" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+        <a href="#plants" data-view="plants"><span class="nav-icon">❋</span>Plant Library</a>
+        <a href="#batches" data-view="batches"><span class="nav-icon">▤</span>Batch Records</a>
+        <a href="#golden" data-view="golden"><span class="nav-icon">⇄</span>Golden Batch Intelligence</a>
+        <a href="#quality" data-view="quality"><span class="nav-icon">◉</span>Quality Assessment</a>
+        <a href="#regulatory" data-view="regulatory"><span class="nav-icon">⌑</span>Regulatory Guide</a>
+        <a href="#reports" data-view="reports"><span class="nav-icon">▧</span>Reports &amp; AdiProof</a>
+        <a href="#vault" data-view="vault"><span class="nav-icon">▣</span>Knowledge Vault</a>
+      </nav>
+      <div class="sidebar-footer"><strong>Odisha Producer Workspace</strong><small>Proposed concept preview</small></div>
+    </aside>
+
+    <div class="main-column">
+      <button class="sidebar-scrim" type="button" aria-label="Close navigation" data-action="close-menu"></button>
+      <header class="topbar">
+        <button class="icon-button mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar" data-action="toggle-menu">☰</button>
+        <div class="breadcrumbs"><span>HerboStandard AI</span><span class="crumb-separator">/</span><strong id="current-section">Dashboard</strong></div>
+        <div class="topbar-right"><span class="local-indicator"><i></i> Proposed concept</span></div>
+      </header>
+
+      <main id="main-content">
+        <section class="view active" id="view-dashboard" data-title="Dashboard">
+          <div class="welcome-panel">
+            <div class="welcome-copy">
+              <h1>Rooted in nature.<br><em>Guided by science.</em></h1>
+              <p>A digital workspace for herbal preparation, quality documentation and traceability.</p>
+              <div class="button-row">
+                <button class="button primary" type="button" data-action="new-batch"><span>＋</span> Add New Batch</button>
+                <button class="button secondary" type="button" data-view="plants">Explore plant library</button>
+              </div>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <div class="sun-disc"></div><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div><div class="leaf leaf-three"></div><div class="herb-stem"></div>
+            </div>
+          </div>
+          <div class="section-heading">
+            <h2>Explore</h2>
+          </div>
+          <div class="module-grid">
+            <button class="module-card" type="button" data-view="plants"><span class="module-icon sage" aria-hidden="true">❋</span><span class="module-text"><strong>Plant Library</strong><small>Browse plant references and preparation notes.</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+            <button class="module-card" type="button" data-view="batches"><span class="module-icon clay" aria-hidden="true">▤</span><span class="module-text"><strong>Batch Records</strong><small>Record source, method and process conditions.</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+            <button class="module-card" type="button" data-view="golden"><span class="module-icon sage" aria-hidden="true">⇄</span><span class="module-text"><strong>Golden Batch Comparison</strong><small>Review process differences against a reference.</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+            <button class="module-card" type="button" data-view="quality"><span class="module-icon blue" aria-hidden="true">◉</span><span class="module-text"><strong>Quality Assessment</strong><small>Compare measurements with cited references.</small></span><span class="arrow" aria-hidden="true">↗</span></button>
+          </div>
+          <section class="panel recent-panel">
+            <div class="panel-heading"><div><h2>Recent batch records</h2></div><button class="text-button" type="button" data-view="batches">View all <span>→</span></button></div>
+            <div id="dashboard-batches"></div>
+          </section>
+          <p class="page-footnote">Illustrative concept workspace. Records are stored locally in this browser and are not submitted to a server.</p>
+        </section>
+
+        <section class="view" id="view-plants" data-title="Plant Library">
+          <div class="page-header">
+            <div><span class="eyebrow">REFERENCE MONOGRAPHS</span><h1>Plant Library</h1><p>Medicinal plant references and regional preparation notes for plants cultivated and harvested in Odisha.</p></div>
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="plant-search" type="search" placeholder="Search common or botanical name" aria-label="Search plants"></label>
+          </div>
+          <div class="plant-layout">
+            <div class="plant-grid" id="plant-grid"></div>
+            <article class="panel plant-detail" id="plant-detail" aria-live="polite"></article>
+          </div>
+          <p class="page-footnote">Reference material is for documentation only. Community-provided notes are labeled separately from cited references.</p>
+        </section>
+
+        <section class="view" id="view-batches" data-title="Batch Records">
+          <div class="page-header"><div><span class="eyebrow">ORIGIN &amp; PROCESS</span><h1>Batch Records</h1><p>Record botanical origin, preparation method, and extraction parameters to build a traceable batch record.</p></div><button class="button primary" type="button" data-action="new-batch">＋ Add new batch</button></div>
+          <section class="panel form-panel" id="batch-form-panel" hidden>
+            <div class="panel-heading"><div><span class="eyebrow">NEW TRACEABLE RECORD</span><h2>Add a batch</h2></div><button class="icon-button" type="button" aria-label="Close form" data-action="close-batch">×</button></div>
+            <form id="batch-form">
+              <div class="form-section"><h3>1. Batch identification &amp; material source</h3><p>Use a unique code and record the collection origin.</p>
+                <div class="form-grid">
+                  <label>Batch ID<input name="id" required placeholder="e.g. HS-OD-KND-2026-014"></label>
+                  <label>Plant<select name="plant" required><option value="">Select a plant…</option><option>Turmeric</option><option>Neem</option><option>Ashwagandha</option></select></label>
+                  <label>Raw material source<input name="source" required placeholder="Cooperative or collection location"></label>
+                  <label>Plant part<select name="part" required><option value="">Select plant part…</option><option>Dried Rhizome</option><option>Fresh Rhizome</option><option>Dried Leaf</option><option>Stem Bark</option><option>Dried Root</option></select></label>
+                </div>
+              </div>
+              <div class="form-section"><h3>2. Preparation &amp; extraction</h3><p>Capture conditions as recorded during preparation.</p>
+                <div class="form-grid">
+                  <label>Preparation method<select name="method" required><option value="">Select method…</option><option>Aqueous Decoction</option><option>Warm Infusion</option><option>Dried Milling</option><option>Hydro-alcoholic Extraction</option></select></label>
+                  <label>Temperature (°C)<input name="temperature" type="number" min="0" step="0.1" placeholder="e.g. 75"></label>
+                  <label>Duration (minutes)<input name="duration" type="number" min="0" step="1" placeholder="e.g. 45"></label>
+                  <label>Water or solvent quantity<input name="ratio" placeholder="e.g. 8 L water per 1 kg herb"></label>
+                </div>
+              </div>
+              <div class="form-section"><h3>3. Notes &amp; observations</h3><label>Batch notes<textarea name="notes" rows="3" placeholder="Harvest weather, drying conditions, aroma, color, or process deviations…"></textarea></label></div>
+              <div class="form-actions"><button class="button secondary" type="button" data-action="close-batch">Cancel</button><button class="button primary" type="submit">Save batch</button></div>
+            </form>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><span class="eyebrow">LOCAL REGISTER</span><h2>Saved batches</h2></div><span class="quiet-label" id="batch-count">0 records</span></div>
+            <div id="batch-list"></div>
+          </section>
+          <p class="page-footnote">Batch records are illustrative documentation. No information is uploaded or synced outside this browser.</p>
+        </section>
+
+        <section class="view" id="view-golden" data-title="Golden Batch Intelligence">
+          <div class="page-header"><div><span class="eyebrow">PROCESS CONSISTENCY</span><h1>Golden Batch Intelligence</h1><p>Compare a preparation batch side by side with a reference to review possible process drift.</p></div><span class="badge neutral">Illustrative comparison</span></div>
+          <section class="panel form-grid selector-grid">
+            <label>Reference batch<select id="reference-batch"><option value="reference">REF-TUR-KND-2025-004 · Turmeric decoction</option></select></label>
+            <label>Batch under review<select id="review-batch"></select></label>
+          </section>
+          <div class="metric-row" id="deviation-summary"></div>
+          <section class="panel"><div class="panel-heading"><div><span class="eyebrow">PARAMETER REVIEW</span><h2>Side-by-side comparison</h2></div></div><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Reference batch</th><th>Batch under review</th><th>Indicator</th></tr></thead><tbody id="comparison-rows"></tbody></table></div></section>
+          <div class="notice info"><span class="notice-icon">i</span><p><strong>Scientific limitation notice</strong><br>Parameter similarity does not establish chemical equivalence or product safety. Accredited laboratory testing is required to verify active markers and contaminant limits.</p></div>
+        </section>
+
+        <section class="view" id="view-quality" data-title="Quality Assessment">
+          <div class="page-header"><div><span class="eyebrow">DOCUMENTED COMPARISON</span><h1>Quality Assessment</h1><p>Enter measurements to compare them with plant-specific documented references.</p></div><span class="badge neutral">Illustrative evaluation</span></div>
+          <section class="panel">
+            <div class="form-grid">
+              <label>Plant &amp; product monograph<select id="quality-plant"><option value="turmeric">Turmeric · dried rhizome (API Part I)</option><option value="ashwagandha">Ashwagandha · dried root (API Part I)</option><option value="neem">Neem · dried leaf (API Part I)</option></select></label>
+              <label>Batch reference<input id="quality-batch" value="Illustrative sample" placeholder="Batch ID"></label>
+              <label>Moisture / loss on drying (%)<input id="quality-moisture" type="number" min="0" step="0.1" value="8.4"></label>
+              <label>pH (10% aqueous suspension)<input id="quality-ph" type="number" min="0" max="14" step="0.1" value="6.2"></label>
+              <label>Total ash (%)<input id="quality-ash" type="number" min="0" step="0.1" value="7.8"></label>
+              <label>Water-soluble extractive (%)<input id="quality-extractive" type="number" min="0" step="0.1" placeholder="Not yet tested"></label>
+            </div>
+            <div class="form-actions"><button class="button primary" type="button" data-action="assess-quality">Update comparison</button></div>
+          </section>
+          <div class="notice warning"><span class="notice-icon">!</span><p><strong>Missing data &amp; lab testing</strong><br>Heavy-metal and microbial screening are not recorded here. Consider an NABL-accredited or AYUSH-approved laboratory before commercial distribution.</p></div>
+          <section class="panel"><div class="panel-heading"><div><span class="eyebrow">REFERENCE CHECK</span><h2>Comparison against documented reference</h2><p id="quality-source">Source: Ayurvedic Pharmacopoeia of India (API), Part I · Turmeric, dried rhizome.</p></div></div><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Recorded value</th><th>Documented reference</th><th>Status</th></tr></thead><tbody id="quality-rows"></tbody></table></div></section>
+          <div class="notice info"><span class="notice-icon">i</span><p>HerboStandard AI compares user-entered measurements against cited references for documentation support only. This tool does not issue laboratory certification or replace accredited analytical testing.</p></div>
+        </section>
+
+        <section class="view" id="view-regulatory" data-title="Regulatory Guide">
+          <div class="page-header"><div><span class="eyebrow">PRODUCT CLASSIFICATION</span><h1>Regulatory Guide</h1><p>Explore AYUSH or FSSAI documentation pathways based on product type and intended use.</p></div></div>
+          <section class="panel"><div class="panel-heading"><div><span class="eyebrow">GUIDED QUESTIONNAIRE</span><h2>Product classification</h2></div></div><div class="form-grid">
+            <label>Product type<select id="reg-type"><option value="ayush">Classical herbal formulation (Churna / Kwatha / Taila)</option><option value="fssai">Herbal tea, spice, or dietary supplement</option><option value="raw">Raw dried botanical material (bulk B2B supply)</option></select></label>
+            <label>Intended use &amp; labeling claim<select id="reg-use"><option value="therapeutic">Traditional Ayurvedic / therapeutic support</option><option value="food">General culinary, beverage, or nutrition</option></select></label>
+          </div></section>
+          <div class="regulatory-grid">
+            <article class="panel pathway-card selected" id="path-ayush"><span class="eyebrow">MEDICINAL PRODUCTS</span><h2>Ministry of AYUSH pathway</h2><p>For classical Ayurvedic formulations and products making therapeutic claims.</p><ul><li>State AYUSH Licensing Authority manufacturing license (Form 25-D).</li><li>Schedule T Good Manufacturing Practices (GMP) compliance.</li><li>Batch-wise raw material traceability and API monograph testing.</li></ul></article>
+            <article class="panel pathway-card" id="path-fssai"><span class="eyebrow">FOOD &amp; NUTRITION</span><h2>FSSAI food pathway</h2><p>For herbal infusions, spices, and supplements sold as food without therapeutic or disease-cure claims.</p><ul><li>FoSCoS Basic Registration or State / Central Food License.</li><li>Applicable Health Supplements and Nutraceuticals regulations.</li><li>Packaging, FSSAI logo, batch code, and best-before labeling.</li></ul><a class="source-link" href="https://foscos.fssai.gov.in" target="_blank" rel="noopener noreferrer">FSSAI FoSCoS Portal ↗</a></article>
+          </div>
+          <div class="notice info"><span class="notice-icon">i</span><p><strong>Regulatory advisory</strong><br>Informational guidance only. This tool does not grant regulatory approval or issue licenses, and does not replace qualified legal or regulatory advice. Confirm current requirements with the relevant authority.</p></div>
+        </section>
+
+        <section class="view" id="view-reports" data-title="Reports & AdiProof Passport">
+          <div class="page-header"><div><span class="eyebrow">TRACEABILITY DOSSIER</span><h1>Reports &amp; AdiProof Passport</h1><p>Preview a batch dossier and scannable passport before sharing with buyers or testing partners.</p></div><div class="button-row"><button class="button secondary" type="button" data-action="print-report">Print / save PDF</button><button class="button primary" type="button" data-action="download-report">↓ Download report</button></div></div>
+          <article class="panel report-sheet" id="report-sheet">
+            <div class="report-hero"><div><span class="eyebrow">ADIPROOF TRACEABILITY PASSPORT · ILLUSTRATIVE</span><h2 id="report-title">Turmeric — Dried Rhizome Decoction</h2><p class="mono" id="report-batch-id">Batch ID: HS-OD-KND-2026-014</p></div><div class="qr-card" aria-label="Illustrative QR code preview"><div class="qr-pattern" aria-hidden="true"></div><small>Passport preview</small></div></div>
+            <section class="report-section"><h3>1. Batch identification details</h3><div class="report-data-grid" id="report-identification"></div></section>
+            <section class="report-section"><h3>2. Recorded preparation parameters</h3><div class="report-data-grid" id="report-preparation"></div></section>
+            <section class="report-section"><h3>3. Quality documentation summary</h3><div class="table-wrap"><table><thead><tr><th>Check</th><th>Recorded result</th><th>Documentation note</th></tr></thead><tbody id="report-quality"></tbody></table></div></section>
+            <footer class="report-footer">Illustrative sample record for concept demonstration. Not a laboratory certificate. A preview QR pattern is not a live traceability link.</footer>
+          </article>
+        </section>
+
+        <section class="view" id="view-vault" data-title="Knowledge Vault">
+          <div class="page-header"><div><span class="eyebrow">COMMUNITY KNOWLEDGE</span><h1>Knowledge Vault</h1><p>A private-by-default archive for community-consented herbal preparation knowledge, governed by producer cooperatives.</p></div><span class="badge sage">▣ Private by default</span></div>
+          <div class="notice info"><span class="notice-icon">⌑</span><p><strong>Community ownership &amp; prior informed consent</strong><br>Knowledge remains the intellectual and cultural property of its contributing community. Entries are not shared publicly or used for external model training without explicit, revocable community consent.</p></div>
+          <div class="section-heading compact"><div><span class="eyebrow">ILLUSTRATIVE RECORDS</span><h2>Community-consented knowledge</h2></div></div>
+          <div class="vault-list">
+            <article class="panel vault-record"><div class="record-top"><div><h2>Post-harvest Sal-leaf curing of mother turmeric rhizomes</h2><p>Kandhamal Women's Herbal Producer Collective · Recorded Feb 2026</p></div><span class="badge success">Consent active</span></div><p>Documents earthen-pot steam curing duration, fuelwood selection, and bamboo-mat shade-drying intervals used to preserve aroma and color.</p><div class="record-meta"><span>🔒 Private — Cooperative only</span><span>Permission: Internal quality standardization</span><strong>Consent ref: KND-PIC-2026-01</strong></div></article>
+            <article class="panel vault-record"><div class="record-top"><div><h2>Seasonal Neem leaf harvesting &amp; shade-drying protocol</h2><p>Mayurbhanj Forest Gatherers Sangha · Recorded Jan 2026</p></div><span class="badge warning">Community review pending</span></div><p>Traditional timing indicators for leaf maturity and ventilated thatch drying before aqueous decoction. Full preparation notes remain sealed pending annual Sangha review.</p><div class="record-meta"><span>🔒 Restricted — Summary only</span><span>Permission: Custodian &amp; designated elders</span><strong>Consent ref: MYB-PIC-2026-04</strong></div></article>
+          </div>
+          <p class="page-footnote">Illustrative records only. This local preview does not grant access to restricted community knowledge or manage real consent permissions.</p>
+        </section>
+      </main>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</body>
+</html>

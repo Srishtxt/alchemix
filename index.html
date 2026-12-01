@@ -22,6 +22,7 @@
         <a href="#batches" data-view="batches"><span class="nav-icon">▤</span>Batch Records</a>
         <a href="#golden" data-view="golden"><span class="nav-icon">⇄</span>Golden Batch Intelligence</a>
         <a href="#quality" data-view="quality"><span class="nav-icon">◉</span>Quality Assessment</a>
+        <a href="#constituents" data-view="constituents"> <span class="nav-icon">⚗</span> Active Constituent Profiling</a>
         <a href="#regulatory" data-view="regulatory"><span class="nav-icon">⌑</span>Regulatory Guide</a>
         <a href="#reports" data-view="reports"><span class="nav-icon">▧</span>Reports &amp; AdiProof</a>
         <a href="#vault" data-view="vault"><span class="nav-icon">▣</span>Knowledge Vault</a>
@@ -140,6 +141,64 @@
           <section class="panel"><div class="panel-heading"><div><span class="eyebrow">REFERENCE CHECK</span><h2>Comparison against documented reference</h2><p id="quality-source">Source: Ayurvedic Pharmacopoeia of India (API), Part I · Turmeric, dried rhizome.</p></div></div><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Recorded value</th><th>Documented reference</th><th>Status</th></tr></thead><tbody id="quality-rows"></tbody></table></div></section>
           <div class="notice info"><span class="notice-icon">i</span><p>HerboStandard AI compares user-entered measurements against cited references for documentation support only. This tool does not issue laboratory certification or replace accredited analytical testing.</p></div>
         </section>
+
+        <section class="view" id="view-constituents">
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">SCIENTIFIC CHARACTERIZATION</span>
+      <h1>Active Constituent Profiling</h1>
+      <p>Document phytochemicals, marker compounds and laboratory analysis results for herbal batches.</p>
+    </div>
+    <span class="badge neutral">Prototype module</span>
+  </div>
+
+  <section class="panel">
+  <h2>Constituent Profile</h2>
+  <form id="constituent-form">
+    <div class="form-grid">
+      
+      <label>Batch ID
+        <select name="batchId" required>
+          <option value="">Select a saved batch…</option>
+        </select>
+      </label>
+      <label>Plant
+        <input id="constituent-plant" name="plant" type="text" readonly>
+      </label>
+      <label>Marker compound
+        <input name="marker" type="text" placeholder="e.g. Curcumin" required>
+      </label>
+      <label>Test method
+        <input name="method" type="text" placeholder="e.g. HPLC" required>
+      </label>
+      <label>Measured value
+        <input name="value" type="number" step="any" placeholder="Enter lab result" required>
+      </label>
+      <label>Unit
+        <input name="unit" type="text" placeholder="e.g. mg/g or %" required>
+      </label>
+    </div>
+    <p class="page-footnote">Enter only values supported by laboratory reports or verified scientific references.</p>
+    <div class="form-actions">
+      <button class="button primary" type="submit">Save profile</button>
+    </div>
+    <p id="constituent-status" role="status"></p>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Saved constituent profiles</h2>
+  <ul id="constituent-list"></ul>
+</section>
+
+  <section class="panel">
+    <h2>Laboratory Documentation</h2>
+    <label>Upload laboratory report
+      <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+    </label>
+    <p class="page-footnote">Laboratory results and report storage will be connected to the backend.</p>
+  </section>
+</section>
 
         <section class="view" id="view-regulatory" data-title="Regulatory Guide">
           <div class="page-header"><div><span class="eyebrow">PRODUCT CLASSIFICATION</span><h1>Regulatory Guide</h1><p>Explore AYUSH or FSSAI documentation pathways based on product type and intended use.</p></div></div>

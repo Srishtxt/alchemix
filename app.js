@@ -66,6 +66,7 @@ const views = {
   batches: "Batch Records",
   golden: "Golden Batch Intelligence",
   quality: "Quality Assessment",
+  constituents: "Active Constituent Profiling",
   regulatory: "Regulatory Guide",
   reports: "Reports & AdiProof Passport",
   vault: "Knowledge Vault"
@@ -324,6 +325,13 @@ function renderAll() {
   renderBatchLists();
   updateGoldenView();
   renderReport();
+  const selectedId = constituentBatch.value;
+  constituentBatch.innerHTML =
+    '<option value="">Select a saved batch…</option>' + batchOptions();
+  if (batches.some((batch) => batch.id === selectedId)) {
+    constituentBatch.value = selectedId;
+  }
+  syncConstituentPlant();
 }
 
 function openBatchForm() {
@@ -459,6 +467,69 @@ document.getElementById("batch-form").addEventListener("submit", (event) => {
   event.preventDefault();
   if (event.currentTarget.reportValidity()) handleBatchSubmit(event.currentTarget);
 });
+const constituentForm = document.getElementById("constituent-form");
+const constituentBatch = constituentForm.elements.namedItem("batchId");
+const constituentPlant = document.getElementById("constituent-plant");
+
+function syncConstituentPlant() {
+  const batch = batches.find((record) => record.id === constituentBatch.value);
+  constituentPlant.value = batch?.plant ?? "";
+}
+
+constituentBatch.addEventListener("change", syncConstituentPlant);
+const constituentList = document.getElementById("constituent-list");
+const constituentStatus = document.getElementById("constituent-status");
+const constituentStorageKey = "herbostandard.constituentProfiles";
+
+function readConstituentProfiles() {
+  return JSON.parse(localStorage.getItem(constituentStorageKey) ?? "[]");
+}
+
+function renderConstituentProfiles(profiles) {
+  const items = profiles.map(({ plant, batchId, marker, method, value, unit }) => {
+    const item = document.createElement("li");
+    item.textContent = `${plant} · Batch ${batchId} · ${marker}: ${value} ${unit} (${method})`;
+    return item;
+  });
+
+  if (items.length === 0) {
+    const item = document.createElement("li");
+    item.textContent = "No constituent profiles saved yet.";
+    items.push(item);
+  }
+
+  constituentList.replaceChildren(...items);
+}
+
+constituentForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const profile = Object.fromEntries(
+    Array.from(new FormData(constituentForm), ([name, value]) => [name, value.trim()])
+  );
+
+  if (Object.values(profile).some((value) => value === "")) {
+    constituentStatus.textContent = "Complete all six fields before saving.";
+    return;
+  }
+
+  try {
+    const profiles = [profile, ...readConstituentProfiles()];
+    localStorage.setItem(constituentStorageKey, JSON.stringify(profiles));
+    renderConstituentProfiles(profiles);
+    constituentForm.reset();
+    constituentStatus.textContent = "Profile saved in this browser.";
+  } catch {
+    constituentStatus.textContent = "Could not save this profile. Your entries are still in the form.";
+  }
+});
+
+try {
+  renderConstituentProfiles(readConstituentProfiles());
+} catch {
+  constituentStatus.textContent = "Could not load saved profiles from this browser.";
+}
+
 document.getElementById("review-batch").addEventListener("change", updateGoldenView);
 document.getElementById("quality-plant").addEventListener("change", renderQuality);
 document.getElementById("reg-type").addEventListener("change", updateRegulatoryPath);
